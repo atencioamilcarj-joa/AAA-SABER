@@ -1,20 +1,26 @@
 {
-  "name": "AAA SABER",
+  "name": "AAA SABER - Biblioteca Escolar Digital",
   "short_name": "AAA SABER",
-  "start_url": ".",
+  "description": "Biblioteca digital para estudantes da 10ª, 11ª e 12ª classes.",
+  "lang": "pt",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#005ac8",
-  "theme_color": "#005ac8",
+  "orientation": "portrait",
+  "background_color": "#07182d",
+  "theme_color": "#07182d",
   "icons": [
     {
       "src": "1798700379213.jpg",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
       "src": "1798700389930.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
