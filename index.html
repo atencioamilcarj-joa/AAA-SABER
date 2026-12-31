@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07182d">
+<meta name="description" content="AAA SABER - Biblioteca Escolar Digital">
+<title>AAA SABER</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+:root {
+  --bg:#07182d;
+  --panel:#102640;
+  --panel2:#173653;
+  --blue:#1689ed;
+  --cyan:#25c5e8;
+  --white:#fff;
+  --muted:#b6c7d9;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+}
+header {
+  display:flex;align-items:center;gap:13px;
+  padding:17px;background:#0c213b;
+  border-bottom:1px solid #284663;
+}
+.logo {
+  width:54px;height:54px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  font-size:22px;font-weight:bold;
+}
+header h1 {font-size:20px;letter-spacing:1px}
+header p {font-size:11px;color:var(--muted);margin-top:5px}
+main {max-width:900px;margin:auto;padding:17px}
+.hero {
+  padding:25px 20px;border-radius:18px;
+  background:linear-gradient(135deg,#104c85,#087fbd);
+  margin-bottom:23px;
+}
+.hero h2 {font-size:24px;margin-bottom:10px}
+.hero p {font-size:14px;line-height:1.6;color:#e4f2ff}
+.section-title {font-size:19px;margin:24px 0 13px}
+input,select {
+  width:100%;padding:14px;border-radius:10px;
+  border:1px solid #31516e;background:var(--panel);
+  color:white;font-size:14px;outline:none;
+}
+input::placeholder {color:#9eb2c8}
+.filters {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.classes {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.class-card {
+  background:var(--panel);border:1px solid #284968;
+  padding:17px 5px;border-radius:13px;color:white;
+  text-align:center;cursor:pointer;
+}
+.class-card.active {border:2px solid var(--cyan);background:#143b5d}
+.class-card span {display:block;font-size:29px;margin-bottom:8px}
+.class-card strong {font-size:14px}
+.class-card small {display:block;color:var(--muted);font-size:10px;margin-top:6px}
+.panel {
+  margin-top:23px;background:var(--panel);
+  border:1px solid #284968;border-radius:15px;padding:17px;
+}
+.panel h2 {font-size:19px;margin-bottom:13px}
+.book {
+  display:flex;align-items:center;gap:12px;
+  padding:13px;background:var(--panel2);
+  border-radius:11px;margin-top:10px;
+}
+.book-icon {font-size:27px}
+.book-info {flex:1;min-width:0}
+.book-info strong {font-size:14px}
+.book-info small {display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.book a {
+  background:var(--blue);color:white;text-decoration:none;
+  padding:10px;border-radius:8px;font-size:11px;
+  font-weight:bold;text-align:center;
+}
+button {font-family:inherit}
+.empty {color:var(--muted);font-size:13px;line-height:1.6}
+.info-box {
+  margin-top:23px;padding:22px;border-radius:17px;
+  background:linear-gradient(135deg,#123c68,#125d91);
+  text-align:center;
+}
+.info-box h2 {font-size:20px;margin:9px 0}
+.info-box p {font-size:13px;color:#d9eaff;line-height:1.6}
+.primary {
+  display:block;margin-top:16px;width:100%;
+  padding:14px;background:white;color:#07558d;
+  border-radius:10px;text-decoration:none;font-weight:bold;
+}
+.add-form label {display:block;color:var(--muted);font-size:12px;margin:13px 0 7px}
+.add-form button {
+  margin-top:14px;width:100%;padding:13px;
+  background:var(--blue);color:white;border:0;
+  border-radius:9px;font-weight:bold;
+}
+.about {text-align:center;padding:28px 10px;line-height:1.8}
+.about p {font-size:13px;color:var(--muted)}
+.about strong {color:#42baff;font-size:13px}
+footer {
+  text-align:center;background:#041020;
+  padding:22px;color:#9db1c6;font-size:11px;line-height:1.8;
+}
+#reader {
+  display:none;position:fixed;inset:0;z-index:10;
+  background:var(--bg);flex-direction:column;
+}
+.reader-head {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px;background:var(--panel);
+}
+.reader-head button {
+  background:var(--blue);color:white;border:0;
+  border-radius:8px;padding:10px;
+}
+#pdfView {flex:1;width:100%;border:0}
+@media(max-width:360px) {
+  .book {gap:7px}
+  .book a {padding:8px;font-size:10px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">AAA</div>
+  <div>
+    <h1>AAA SABER</h1>
+    <p>BIBLIOTECA ESCOLAR DIGITAL</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>O conhecimento abre portas!</h2>
+    <p>
+      Bem-vindo ao AAA SABER. Descobre livros,
+      consulta materiais escolares e amplia os teus conhecimentos.
+    </p>
+  </section>
+
+  <h2 class="section-title">Pesquisar livros</h2>
+  <input id="search" type="search"
+    placeholder="Escreve o nome de um livro ou disciplina...">
+
+  <h2 class="section-title">Escolhe a tua classe</h2>
+  <section class="classes">
+    <button class="class-card active" data-grade="10ª Classe">
+      <span>📘</span><strong>10ª Classe</strong>
+      <small>Consultar livros</small>
+    </button>
+    <button class="class-card" data-grade="11ª Classe">
+      <span>📗</span><strong>11ª Classe</strong>
+      <small>Consultar livros</small>
+    </button>
+    <button class="class-card" data-grade="12ª Classe">
+      <span>📕</span><strong>12ª Classe</strong>
+      <small>Consultar livros</small>
+    </button>
+  </section>
+
+  <section class="panel">
+    <h2>📚 Biblioteca digital</h2>
+    <div class="filters">
+      <select id="subject">
+        <option value="">Todas as disciplinas</option>
+      </select>
+      <select id="grade">
+        <option>10ª Classe</option>
+        <option>11ª Classe</option>
+        <option>12ª Classe</option>
+      </select>
+    </div>
+    <div id="bookList"></div>
+  </section>
+
+  <section class="info-box">
+    <div style="font-size:38px">🌐</div>
+    <h2>Buscar informações</h2>
+    <p>
+      Pesquisa conteúdos escolares, encontra explicações
+      e descobre novos conhecimentos.
+    </p>
+    <a class="primary" href="https://www.google.com/"
+       target="_blank" rel="noopener">
+       BUSCAR INFORMAÇÕES
+    </a>
+  </section>
+
+  <section class="panel add-form">
+    <h2>➕ Adicionar livro PDF</h2>
+    <p class="empty">
+      Podes adicionar manuais em PDF que tenhas autorização para utilizar.
+    </p>
+    <label>Nome do livro</label>
+    <input id="bookName" placeholder="Ex.: Matemática">
+    <label>Classe</label>
+    <select id="uploadGrade">
+      <option>10ª Classe</option>
+      <option>11ª Classe</option>
+      <option>12ª Classe</option>
+    </select>
+    <label>Disciplina</label>
+    <select id="uploadSubject"></select>
+    <label>Escolher ficheiro PDF</label>
+    <input id="pdfFile" type="file" accept=".pdf,application/pdf">
+    <button id="saveBook">ADICIONAR LIVRO</button>
+    <p class="empty" id="uploadStatus"></p>
+  </section>
+
+  <section class="about">
+    <h2>Sobre o AAA SABER</h2>
+    <p>AAA significa Atencio Amílcar Joaquim.</p>
+    <p>Uma biblioteca digital dedicada à educação.</p>
+    <strong>Criado por Atencio Amílcar Joaquim</strong>
+    <p style="margin-top:9px">O conhecimento abre portas para o futuro.</p>
+  </section>
+</main>
+
+<footer>
+  <p>AAA SABER — BIBLIOTECA ESCOLAR DIGITAL</p>
+  <p>Educação • Conhecimento • Inovação</p>
+  <p>© 2026 Atencio Amílcar Joaquim</p>
+</footer>
+
+<div id="reader">
+  <div class="reader-head">
+    <strong id="readerTitle">Leitura do livro</strong>
+    <button id="closeReader">FECHAR</button>
+  </div>
+  <iframe id="pdfView" title="Leitor de PDF"></iframe>
+</div>
+
+<script>
+const CATALOG = "https://www.edumoz.co.mz/livros/";
+
+const subjects = [
+  "Português",
+  "Matemática",
+  "Inglês",
+  "Física",
+  "Química",
+  "Biologia",
+  "História",
+  "Geografia",
+  "Filosofia",
+  "TIC",
+  "Agropecuária",
+  "Empreendedorismo",
+  "Educação Física"
+];
+
+const grades = ["10ª Classe","11ª Classe","12ª Classe"];
+
+const bookList = document.getElementById("bookList");
+const gradeSelect = document.getElementById("grade");
+const subjectSelect = document.getElementById("subject");
+const searchInput = document.getElementById("search");
+
+let currentGrade = "10ª Classe";
+let savedBooks = [];
+
+function fillSubjects() {
+  subjects.forEach(subject => {
+    const a = document.createElement("option");
+    a.value = subject;
+    a.textContent = subject;
+    subjectSelect.appendChild(a);
+
+    const b = document.createElement("option");
+    b.value = subject;
+    b.textContent = subject;
+    document.getElementById("uploadSubject").appendChild(b);
+  });
+}
+
+function renderBooks() {
+  bookList.innerHTML = "";
+
+  const term = searchInput.value.trim().toLowerCase();
+  const chosenSubject = subjectSelect.value;
+
+  const books = subjects.filter(subject => {
+    return (!chosenSubject || subject === chosenSubject) &&
+      (!term || subject.toLowerCase().includes(term));
+  });
+
+  if (!books.length && !savedBooks.length) {
+    bookList.innerHTML = '<p class="empty">Nenhum resultado encontrado.</p>';
+    return;
+  }
+
+  books.forEach(subject => {
+    const card = document.createElement("div");
+    card.className = "book";
+
+    const icon = document.createElement("div");
+    icon.className = "book-icon";
+    icon.textContent = "📖";
+
+    const info = document.createElement("div");
+    info.className = "book-info";
+
+    const title = document.createElement("strong");
+    title.textContent = subject;
+
+    const detail = document.createElement("small");
+    detail.textContent = currentGrade + " • Manual escolar";
+
+    const link = document.createElement("a");
+    link.href = CATALOG;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "VER PDF";
+
+    info.append(title, detail);
+    card.append(icon, info, link);
+    bookList.appendChild(card);
+  });
+
+  savedBooks.filter(book =>
+    book.grade === currentGrade &&
+    (!chosenSubject || book.subject === chosenSubject) &&
+    (!term || (book.name + book.subject).toLowerCase().includes(term))
+  ).forEach(book => {
+    const card = document.createElement("div");
+    card.className = "book";
+
+    const icon = document.createElement("div");
+    icon.className = "book-icon";
+    icon.textContent = "📘";
+
+    const info = document.createElement("div");
+    info.className = "book-info";
+
+    const title = document.createElement("strong");
+    title.textContent = book.name;
+
+    const detail = document.createElement("small");
+    detail.textContent = book.grade + " • " + book.subject;
+
+    const button = document.createElement("a");
+    button.href = "#";
+    button.textContent = "LER PDF";
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      openReader(book.url, book.name);
+    });
+
+    info.append(title, detail);
+    card.append(icon, info, button);
+    bookList.appendChild(card);
+  });
+}
+
+function openReader(url, name) {
+  document.getElementById("readerTitle").textContent = name;
+  document.getElementById("pdfView").src = url;
+  document.getElementById("reader").style.display = "flex";
+}
+
+document.getElementById("closeReader").onclick = () => {
+  document.getElementById("pdfView").src = "";
+  document.getElementById("reader").style.display = "none";
+};
+
+document.querySelectorAll(".class-card").forEach(button => {
+  button.addEventListener("click", () => {
+    currentGrade = button.dataset.grade;
+    gradeSelect.value = currentGrade;
+
+    document.querySelectorAll(".class-card")
+      .forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    renderBooks();
+  });
+});
+
+gradeSelect.addEventListener("change", () => {
+  currentGrade = gradeSelect.value;
+  document.querySelectorAll(".class-card").forEach(button => {
+    button.classList.toggle("active",
+      button.dataset.grade === currentGrade);
+  });
+  renderBooks();
+});
+
+subjectSelect.addEventListener("change", renderBooks);
+searchInput.addEventListener("input", renderBooks);
+
+document.getElementById("saveBook").addEventListener("click", async () => {
+  const name = document.getElementById("bookName").value.trim();
+  const grade = document.getElementById("uploadGrade").value;
+  const subject = document.getElementById("uploadSubject").value;
+  const file = document.getElementById("pdfFile").files[0];
+  const status = document.getElementById("uploadStatus");
+
+  if (!name || !file) {
+    status.textContent = "Indica o nome e seleciona um PDF.";
+    return;
+  }
+
+  if (file.type !== "application/pdf") {
+    status.textContent = "O ficheiro deve ser PDF.";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  savedBooks.push({name, grade, subject, url});
+
+  currentGrade = grade;
+  gradeSelect.value = grade;
+  searchInput.value = "";
+  subjectSelect.value = "";
+
+  status.textContent =
+    "Livro adicionado nesta sessão. Guarda o PDF original no teu dispositivo.";
+
+  document.getElementById("bookName").value = "";
+  document.getElementById("pdfFile").value = "";
+
+  renderBooks();
+});
+
+fillSubjects();
+renderBooks();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("Service Worker:", error));
+  });
+}
+</script>
+</body>
+</html>
